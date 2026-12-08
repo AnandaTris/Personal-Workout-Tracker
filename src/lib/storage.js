@@ -118,19 +118,21 @@ export function saveSession(session) {
 }
 
 /**
- * Returns the sets array from the most recent session that includes exerciseId.
+ * Returns the sets from the `count` most recent sessions that include
+ * exerciseId, newest first, as [{ sets, date }]. Empty array if none.
  * Searches across all days — Lateral Raise on Day A and Day B share history.
  */
-export function getLastSetsForExercise(exerciseId) {
+export function getRecentSetsForExercise(exerciseId, count = 2) {
   const sessions = getSessions()
+  const results = []
   // sessions are stored in insertion order (oldest first), so iterate in reverse
-  for (let i = sessions.length - 1; i >= 0; i--) {
+  for (let i = sessions.length - 1; i >= 0 && results.length < count; i--) {
     const exercise = sessions[i].exercises.find(e => e.exerciseId === exerciseId)
     if (exercise && exercise.sets.length > 0) {
-      return { sets: exercise.sets, date: sessions[i].date }
+      results.push({ sets: exercise.sets, date: sessions[i].date })
     }
   }
-  return null
+  return results
 }
 
 export function createSessionId() {

@@ -114,6 +114,23 @@
   line-height: 1.5;
 }
 
+.last-entry {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.last-entry--older {
+  margin-top: 4px;
+  padding-top: 4px;
+  border-top: 1px dashed rgba(249, 115, 22, 0.15);
+}
+
+.last-entry--older .last-sets {
+  font-size: 12px;
+  opacity: 0.7;
+}
+
 .last-sep {
   color: rgba(249, 115, 22, 0.4);
 }

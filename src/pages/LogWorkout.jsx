@@ -1,7 +1,7 @@
 import { useState, useMemo } from 'react'
 import { getDayConfig } from '../data/workoutDays'
 import {
-  getLastSetsForExercise, saveSession, createSessionId, getExerciseNames, getCustomDays,
+  getRecentSetsForExercise, saveSession, createSessionId, getExerciseNames, getCustomDays,
   getDraft, saveDraft, clearDraft,
 } from '../lib/storage'
 import ExerciseCard from '../components/ExerciseCard'
@@ -15,9 +15,9 @@ export default function LogWorkout({ day, navigate }) {
   const dayConfig = getCustomDays().find(d => d.day === day) ?? getDayConfig(day)
 
   // Load last session data and custom names once on mount
-  const lastSessions = useMemo(() =>
+  const recentSessions = useMemo(() =>
     Object.fromEntries(
-      dayConfig.exercises.map(ex => [ex.id, getLastSetsForExercise(ex.id)])
+      dayConfig.exercises.map(ex => [ex.id, getRecentSetsForExercise(ex.id, 2)])
     ),
     []
   )
@@ -166,7 +166,7 @@ export default function LogWorkout({ day, navigate }) {
           <ExerciseCard
             key={exercise.id}
             exercise={exercise}
-            lastSession={lastSessions[exercise.id]}
+            recentSessions={recentSessions[exercise.id]}
             sets={sessionExercises[i].sets}
             onSetsChange={newSets => updateSets(exercise.id, newSets)}
           />

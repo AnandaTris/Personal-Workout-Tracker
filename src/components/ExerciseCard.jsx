@@ -10,7 +10,7 @@ function formatDate(isoDate) {
   })
 }
 
-export default function ExerciseCard({ exercise, lastSession, sets, onSetsChange }) {
+export default function ExerciseCard({ exercise, recentSessions = [], sets, onSetsChange }) {
   const [displayName, setDisplayName] = useState(exercise.name)
   const [editing, setEditing] = useState(false)
   const [draft, setDraft] = useState(exercise.name)
@@ -74,17 +74,23 @@ export default function ExerciseCard({ exercise, lastSession, sets, onSetsChange
         </span>
       </div>
 
-      {lastSession ? (
+      {recentSessions.length > 0 ? (
         <div className="last-session">
-          <span className="last-label">Last · {formatDate(lastSession.date)}</span>
-          <span className="last-sets">
-            {lastSession.sets.map((s, i) => (
-              <span key={i}>
-                {s.weight}kg×{s.reps}
-                {i < lastSession.sets.length - 1 && <span className="last-sep">, </span>}
+          {recentSessions.map((session, idx) => (
+            <div key={idx} className={`last-entry ${idx > 0 ? 'last-entry--older' : ''}`}>
+              <span className="last-label">
+                {idx === 0 ? 'Last' : 'Before'} · {formatDate(session.date)}
               </span>
-            ))}
-          </span>
+              <span className="last-sets">
+                {session.sets.map((s, i) => (
+                  <span key={i}>
+                    {s.weight}kg×{s.reps}
+                    {i < session.sets.length - 1 && <span className="last-sep">, </span>}
+                  </span>
+                ))}
+              </span>
+            </div>
+          ))}
         </div>
       ) : (
         <div className="last-session last-session--empty">
